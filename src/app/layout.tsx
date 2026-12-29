@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import { Onest, Unbounded } from "next/font/google";
 import "./globals.css";
+
+const display = Unbounded({ subsets: ["latin"], variable: "--font-display" });
+const body = Onest({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
   title: 'Muhammad Rajeel Siddiqui | Portfolio',
@@ -13,20 +17,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${body.variable}`} data-field="hero" suppressHydrationWarning>
       <head>
-        {/* Fonts */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-
         {/* ✅ Person structured data for Google */}
         <script
           type="application/ld+json"

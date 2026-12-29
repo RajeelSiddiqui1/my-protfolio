@@ -3,86 +3,190 @@
 @tailwind utilities;
 
 @layer base {
+  /* Day: clay colours on tinted paper. */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 4%;
-    --card: 0 0% 98%;
-    --card-foreground: 240 10% 4%;
+    --background: 256 100% 98%;
+    --foreground: 254 60% 17%;
+    --card: 0 0% 100%;
+    --card-foreground: 254 60% 17%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 4%;
-    --primary: 199 91% 54%;
+    --popover-foreground: 254 60% 17%;
+    --primary: 252 86% 58%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 45 100% 41%;
+    --secondary: 340 82% 40%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 46%;
-    --accent: 199 91% 54%;
+    --muted: 255 60% 93%;
+    --muted-foreground: 254 28% 34%;
+    --accent: 252 86% 58%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
+    --destructive: 0 84% 48%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 6% 90%;
-    --input: 240 6% 90%;
-    --ring: 199 91% 54%;
+    --border: 255 35% 85%;
+    --input: 255 35% 85%;
+    --ring: 252 86% 58%;
     --radius: 0.75rem;
+
+    --clay-pink: #ff8fae;
+    --clay-violet: #b7a3ff;
+    --clay-mint: #6fe3c6;
+    --clay-gold: #ffc757;
+
+    --field-hero: #cbb9ff;
+    --field-paper: #f5f1ff;
+    --field-pink: #ffc9d7;
+    --field-violet: #d5caff;
+    --field-mint: #b9f1e2;
+    --field-gold: #ffe0a1;
+    --field-end: #ffc757;
   }
 
+  /* Night: the same clay with the lamp turned down. */
   .dark {
-    --background: 240 10% 4%;
-    --foreground: 0 0% 88%;
-    --card: 0 0% 10%;
-    --card-foreground: 0 0% 88%;
-    --popover: 0 0% 12%;
-    --popover-foreground: 0 0% 88%;
-    --primary: 199 91% 64%;
-    --primary-foreground: 240 10% 4%;
-    --secondary: 45 100% 51%;
-    --secondary-foreground: 240 10% 4%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 67%;
-    --accent: 199 91% 64%;
-    --accent-foreground: 240 10% 4%;
+    --background: 254 56% 10%;
+    --foreground: 255 100% 96%;
+    --card: 253 42% 18%;
+    --card-foreground: 255 100% 96%;
+    --popover: 253 42% 18%;
+    --popover-foreground: 255 100% 96%;
+    --primary: 254 100% 79%;
+    --primary-foreground: 254 60% 14%;
+    --secondary: 342 100% 77%;
+    --secondary-foreground: 254 60% 14%;
+    --muted: 253 36% 22%;
+    --muted-foreground: 255 30% 79%;
+    --accent: 254 100% 79%;
+    --accent-foreground: 254 60% 14%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 199 91% 64%;
+    --border: 253 30% 30%;
+    --input: 253 30% 30%;
+    --ring: 254 100% 79%;
+
+    --clay-pink: #7a2346;
+    --clay-violet: #4630a3;
+    --clay-mint: #0d5a4a;
+    --clay-gold: #734708;
+
+    --field-hero: #25144f;
+    --field-paper: #150c2f;
+    --field-pink: #431029;
+    --field-violet: #281a63;
+    --field-mint: #07352c;
+    --field-gold: #412806;
+    --field-end: #4b2d05;
   }
+
+  html[data-field="hero"] { --field: var(--field-hero); }
+  html[data-field="paper"] { --field: var(--field-paper); }
+  html[data-field="pink"] { --field: var(--field-pink); }
+  html[data-field="violet"] { --field: var(--field-violet); }
+  html[data-field="mint"] { --field: var(--field-mint); }
+  html[data-field="gold"] { --field: var(--field-gold); }
+  html[data-field="end"] { --field: var(--field-end); }
 }
 
 @layer components {
-  .neumorphic-flat {
-    @apply bg-card;
-    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.03), -2px -2px 8px rgba(255, 255, 255, 0.7);
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-5 md:px-10;
   }
 
-  .dark .neumorphic-flat {
-    background: #111111;
-    box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.3), -3px -3px 10px rgba(255, 255, 255, 0.01);
+  .field {
+    background-color: var(--field);
+    transition: background-color 0.9s cubic-bezier(0.3, 0, 0.2, 1);
   }
 
-  .glassmorphism {
-    background: rgba(255, 255, 255, 0.6);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(0, 0, 0, 0.03);
-  }
-  
-  .dark .glassmorphism {
-    background: rgba(15, 15, 15, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.03);
+  .display {
+    font-family: var(--font-display), sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+    text-wrap: balance;
   }
 
-  .neon-glow {
-    box-shadow: 0 0 10px rgba(79, 195, 247, 0.2), 0 0 20px rgba(79, 195, 247, 0.05);
+  .title {
+    font-family: var(--font-display), sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
   }
 
-  .neon-text-glow {
-    text-shadow: 0 0 8px rgba(79, 195, 247, 0.4);
+  .chat-panel {
+    background: hsl(var(--card));
+    box-shadow: 0 30px 80px -20px hsl(254 60% 17% / 0.5);
   }
 
-  .bg-mesh {
-    background-image: radial-gradient(at 0% 0%, hsla(199, 91%, 64%, 0.05) 0, transparent 50%),
-                      radial-gradient(at 100% 100%, hsla(45, 100% 51%, 0.03) 0, transparent 50%);
+  .bg-clay-pink { background: var(--clay-pink); }
+  .bg-clay-violet { background: var(--clay-violet); }
+  .bg-clay-mint { background: var(--clay-mint); }
+  .bg-clay-gold { background: var(--clay-gold); }
+
+  /* Light that follows the pointer; position is set by TiltCard. */
+  .tilt-light {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s;
+    background: radial-gradient(20rem circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.4), transparent 65%);
+  }
+  .dark .tilt-light {
+    background: radial-gradient(20rem circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.13), transparent 65%);
+  }
+  .tilt-card:hover > .tilt-light {
+    opacity: 1;
+  }
+
+  /* A physical key: it has a side wall, and hovering presses it in. */
+  .key {
+    --depth: 6px;
+    --key: hsl(var(--card));
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-2xl font-semibold;
+    background: var(--key);
+    box-shadow: 0 var(--depth) 0 color-mix(in srgb, var(--key) 78%, #1b0f45);
+    transition: transform 0.16s ease-out, box-shadow 0.16s ease-out;
+  }
+  .key:hover {
+    transform: translateY(calc(var(--depth) * 0.5));
+    box-shadow: 0 calc(var(--depth) * 0.5) 0 color-mix(in srgb, var(--key) 78%, #1b0f45);
+  }
+  .key:active {
+    transform: translateY(var(--depth));
+    box-shadow: 0 0 0 color-mix(in srgb, var(--key) 78%, #1b0f45);
+  }
+  .key-md { @apply h-12 px-6; }
+  .key-sm { --depth: 4px; @apply h-10 rounded-xl px-4 text-sm; }
+  .key-solid {
+    --key: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .letter {
+    --lift: 0;
+    display: inline-block;
+    transform: translateY(calc(var(--lift) * -0.1em)) rotate(calc(var(--lift) * -5deg));
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .portrait {
+    transition: border-radius 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .portrait:hover {
+    border-radius: 50%;
+    transform: rotate(-5deg) scale(1.06);
+  }
+
+  .edu {
+    transition: flex-grow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (min-width: 1024px) {
+    .edu:hover { flex-grow: 1.7; }
+  }
+  .edu-icon {
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .edu:hover .edu-icon {
+    transform: rotate(-12deg) scale(1.25);
   }
 }
 
@@ -90,12 +194,37 @@
   * {
     @apply border-border;
   }
-  body {
-    @apply bg-background text-foreground selection:bg-primary/30 selection:text-primary overflow-x-hidden;
+  html {
     scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground selection:bg-primary/30;
+  }
+  :focus-visible {
+    outline: 3px solid hsl(var(--primary));
+    outline-offset: 3px;
   }
 }
 
-.perspective-1000 {
-  perspective: 1000px;
+/* Theme switch: the new theme opens from the toggle button. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-open 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes theme-open {
+  from { clip-path: circle(0 at var(--tx, 100%) var(--ty, 0)); }
+  to { clip-path: circle(150vmax at var(--tx, 100%) var(--ty, 0)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
